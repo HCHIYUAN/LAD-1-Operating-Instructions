@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAD-1 系列顯示器 操作手冊</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #1a1a1a;
+  --panel: #222;
+  --panel2: #2a2a2a;
+  --border: #383838;
+  --gold: #c8a84b;
+  --gold-dim: #7a6428;
+  --blue: #5b9bd5;
+  --green: #5baa6e;
+  --red: #cc5050;
+  --text: #dedad2;
+  --text-dim: #888;
+  --text-muted: #555;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Noto Sans TC', sans-serif; font-size: 14px; line-height: 1.9; min-height: 100vh; }
+.topbar { background: #111; border-bottom: 2px solid var(--gold); display: flex; align-items: center; padding: 12px 24px; gap: 16px; position: sticky; top: 0; z-index: 200; flex-wrap: wrap; }
+.model-tag { font-family: 'Source Code Pro', monospace; font-size: 20px; font-weight: 600; color: var(--gold); letter-spacing: 3px; line-height: 1.1; }
+.model-tag small { display: block; font-size: 9px; color: #666; letter-spacing: 2px; }
+.title-area { flex: 1; min-width: 160px; }
+.title-area h1 { font-size: 14px; font-weight: 500; color: var(--text); letter-spacing: 0.5px; }
+.title-area p { font-size: 11px; color: var(--text-dim); }
+.lbtns { display: flex; gap: 5px; }
+.lbtn { background: var(--panel2); border: 1px solid var(--border); color: var(--text-dim); padding: 5px 13px; border-radius: 3px; cursor: pointer; font-size: 12px; font-family: inherit; letter-spacing: 1px; transition: all .15s; }
+.lbtn:hover { color: var(--text); background: var(--panel); }
+.lbtn.on { background: var(--gold); color: #111; border-color: var(--gold); font-weight: 700; }
+.tabnav { background: var(--panel); border-bottom: 1px solid var(--border); display: flex; overflow-x: auto; padding: 0 16px; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+.tabnav::-webkit-scrollbar { height: 3px; }
+.tabnav::-webkit-scrollbar-thumb { background: var(--border); }
+.tabtag { background: none; border: none; border-bottom: 3px solid transparent; color: var(--text-dim); font-family: inherit; font-size: 12.5px; padding: 12px 16px 9px; cursor: pointer; white-space: nowrap; transition: all .15s; margin-bottom: -1px; display: flex; align-items: center; gap: 6px; }
+.tabtag:hover { color: var(--text); }
+.tabtag.on { color: var(--gold); border-bottom-color: var(--gold); font-weight: 500; }
+.tn { font-family: 'Source Code Pro', monospace; font-size: 9px; background: var(--border); color: var(--text-muted); padding: 1px 4px; border-radius: 2px; }
+.tabtag.on .tn { background: var(--gold-dim); color: #ccc; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 36px 28px 60px; }
+.pg { display: none; }
+.pg.on { display: block; animation: fu .25s ease; }
+@keyframes fu { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+.pg-title { font-size: 19px; font-weight: 700; color: var(--gold); margin-bottom: 26px; padding-bottom: 12px; border-bottom: 1px solid var(--border); display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.pg-title small { font-size: 10px; color: var(--text-muted); font-family: 'Source Code Pro', monospace; }
+.sec { margin-bottom: 26px; }
+.sh { font-size: 11px; font-weight: 700; color: var(--blue); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.sh::after { content:''; flex:1; height:1px; background:var(--border); }
+p.t { margin-bottom: 8px; font-size: 13.5px; }
+kbd { display: inline-block; background: var(--panel2); border: 1px solid var(--border); border-bottom: 2px solid #3c3c3c; color: var(--gold); font-family: 'Source Code Pro', monospace; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 3px; white-space: nowrap; }
+.steps { list-style: none; counter-reset: s; margin-left: 4px; }
+.steps li { counter-increment: s; padding: 7px 12px 7px 44px; position: relative; border-left: 1px solid var(--border); margin-left: 14px; margin-bottom: 1px; font-size: 13.5px; }
+.steps li::before { content: counter(s); position: absolute; left: -13px; top: 7px; width: 26px; height: 26px; background: var(--panel2); border: 1px solid var(--border); border-radius: 50%; text-align: center; line-height: 26px; font-family: 'Source Code Pro', monospace; font-size: 10px; color: var(--gold); font-weight: 600; }
+.steps li:last-child { border-left-color: transparent; }
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { background: var(--panel2); color: var(--blue); font-size: 11px; font-weight: 700; letter-spacing: 1px; text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--border); }
+td { padding: 8px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(200,168,75,.035); }
+.fc { font-family: 'Source Code Pro', monospace; font-size: 12px; font-weight: 700; background: var(--panel2); border: 1px solid var(--border); padding: 1px 7px; border-radius: 3px; color: var(--gold); }
+.note { border-left: 3px solid var(--blue); background: rgba(91,155,213,.07); color: #aaccee; padding: 10px 14px; border-radius: 0 4px 4px 0; font-size: 13px; margin: 10px 0; }
+.warn { border-left: 3px solid var(--red); background: rgba(200,80,80,.07); color: #e8aaaa; padding: 10px 14px; border-radius: 0 4px 4px 0; font-size: 13px; margin: 10px 0; }
+.tip { border-left: 3px solid var(--green); background: rgba(91,170,110,.07); color: #aadeaa; padding: 10px 14px; border-radius: 0 4px 4px 0; font-size: 13px; margin: 10px 0; }
+.sub { font-weight: 600; color: var(--text); font-size: 14px; margin: 16px 0 6px; padding-left: 2px; border-left: 3px solid var(--gold-dim); padding-left: 10px; }
+.tag { display: inline-block; font-family: 'Source Code Pro', monospace; font-size: 10px; background: rgba(200,168,75,.12); border: 1px solid var(--gold-dim); color: var(--gold); padding: 1px 6px; border-radius: 2px; font-weight: 600; margin-left: 4px; }
+.frame { display: flex; font-family: 'Source Code Pro', monospace; font-size: 12px; overflow-x: auto; margin: 12px 0; }
+.fcc { border: 1px solid var(--border); padding: 6px 9px; text-align: center; min-width: 30px; background: var(--panel2); color: var(--text-dim); margin-right: -1px; line-height: 1.3; }
+.fcc.h1 { background: rgba(200,168,75,.18); color: var(--gold); font-weight: 700; }
+.fcc.h2 { background: rgba(200,168,75,.1); color: #c8b870; }
+.fcc.en { background: rgba(91,155,213,.1); color: var(--blue); }
+@media(max-width:600px){ .wrap{ padding:20px 14px 48px; } .topbar{ padding:10px 14px; } .tabnav{ padding:0 6px; } }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="model-tag">LAD-1<small>SERIES DISPLAY</small></div>
+  <div class="title-area">
+    <h1 id="Ht">系列顯示器功能設定與校正說明</h1>
+    <p id="Hs">電子台秤操作手冊</p>
+  </div>
+  <div class="lbtns">
+    <button class="lbtn on" onclick="setLang('zh',this)">繁中</button>
+    <button class="lbtn" onclick="setLang('en',this)">EN</button>
+    <button class="lbtn" onclick="setLang('ja',this)">日本語</button>
+  </div>
+</div>
+<div class="tabnav" id="nav"></div>
+<div class="wrap" id="wrap"></div>
+<script>
+const D = {
+zh:{
+ title:'系列顯示器功能設定與校正說明', sub:'電子台秤操作手冊',
+ pages:[
+  {tab:'壹、產品與按鍵說明', title:'顯示器按鍵功能操作說明', body:`
+<div class="sec"><div class="sh">壹、產品說明</div>
+<p class="t">本電子台秤是應用高精度荷重元（LOAD CELL），結合高科技微電腦技術而成，適用於物品秤重，免插電，無電線束縛，具機動性，耐衝擊；採用超高亮度 LED 顯示，無視覺誤差之最新產品。</p></div>
+<div class="sec"><div class="sh">貳、按鍵功能說明</div>
+<div class="sub">一、電源開關</div><p class="t">開啟與關閉電源之功能</p>
+<div class="sub">二、待機</div><p class="t">秤有動作只關螢幕</p>
+<div class="sub">三、單位切換</div><p class="t">按此鍵可做公斤／台斤／磅轉換</p>
+<div class="sub">四、設定 <span class="tag">預設定</span></div>
+<p class="t">1. 放上秤重物品，按此鍵會有警示嗶聲，設定燈亮，爾後凡超過或相等於秤重物品時，都有警示；在歸零時再按此鍵則功能清除，設定燈不亮或長按取消設定功能，螢幕顯示 Clear。</p>
+<p class="t">2. a 按待機鍵</p>
+<ol class="steps">
+  <li>按 <kbd>設定</kbd> 鍵不放，再按 <kbd>待機</kbd> 鍵，顯示 <strong>SET</strong></li>
+  <li>按 <kbd>歸零</kbd> 鍵，顯示 0000"0"</li>
+  <li>利用 <kbd>+</kbd>、<kbd>−</kbd>、<kbd>←</kbd>、<kbd>→</kbd> 鍵輸入重量</li>
+  <li>按 <kbd>歸零</kbd> 鍵，完成設定</li>
+  <li>當重量超過設定重量，即有蜂鳴聲</li>
+  <li>設定值有記憶，開機即有保留最後設定值</li>
+</ol>
+<div class="sub">五、淨重／總重</div>
+<p class="t">按此鍵可顯示總重量，總重燈亮，再按此鍵一次，可顯示淨重，總重燈不亮</p>
+<div class="sub">六、扣重 <span class="tag">預扣重</span></div>
+<p class="t">1. 按此鍵可做淨重時容器扣除，扣重燈亮，容器移開時螢幕出現負值，再按此鍵則功能清除，扣重燈不亮，長按取消扣重功能，螢幕顯示 Clear。</p>
+<p class="t">2. a 按待機鍵</p>
+<ol class="steps">
+  <li>按 <kbd>扣重</kbd> 鍵不放，再按 <kbd>待機</kbd> 鍵，顯示 <strong>Tare</strong></li>
+  <li>按 <kbd>歸零</kbd> 鍵，顯示 0000"0"</li>
+  <li>利用 <kbd>+</kbd>、<kbd>−</kbd>、<kbd>←</kbd>、<kbd>→</kbd> 鍵輸入重量</li>
+  <li>按 <kbd>歸零</kbd> 鍵，完成設定</li>
+  <li>當開機時，會出現負值，表示預扣重值</li>
+  <li>預扣值有記憶，開機即有保留最後預扣重</li>
+</ol>
+<div class="sub">七、歸零</div><p class="t">按此鍵可使螢幕上之殘留數值歸零</p></div>`},
+
+  {tab:'參、電力說明', title:'電力不足與充電說明', body:`
+<div class="sec"><div class="sh">參、電力不足時應注意事項（若有接 DC 電池）</div>
+<p class="t">一、本產品使用免加水充電式蓄電池（6V/4AH），當電力不足時，螢幕上的電源燈（Power 燈）會閃爍，表示電池低於 <strong>5.7V</strong>，請即充電，如再使用，當電池低於 <strong>5.4V</strong> 時，螢幕顯示 <strong>Lob−−</strong>，請即充電，以免電池過於放電，而造成電池故障</p>
+<p class="t">二、開機後，若螢幕完全無法顯示，表示充電困難，或電池損壞，請送經銷商進行維修</p></div>
+<div class="sec"><div class="sh">肆、充電須知及方法（若有接 DC 電池）</div>
+<p class="t">一、本機電力可連續使用 <strong>50 至 60 小時</strong>，但為延長電池壽命，空檔時請隨時充電，或請使用 48 小時（壹週）內充電一次</p>
+<p class="t">二、充電時，須按照電源規格正確使用，以免損毀</p>
+<p class="t">三、充電時可由電池符號的燈色來判斷，充電飽和時，<strong>紅燈變綠燈</strong></p></div>`},
+
+  {tab:'AD值測試', title:'LAD-1 系列 AD 值測試', body:`
+<div class="sec"><div class="sh">感應器接線</div>
+<div class="tbl-wrap"><table>
+<tr><th>端子</th><th>訊號</th></tr>
+<tr><td><span class="fc">1</span></td><td>V＋（E＋）</td></tr>
+<tr><td><span class="fc">2</span></td><td>V－（E－）</td></tr>
+<tr><td><span class="fc">3</span></td><td>S＋</td></tr>
+<tr><td><span class="fc">4</span></td><td>S－</td></tr>
+</table></div></div>
+<div class="sec"><div class="sh">AD 值測試步驟</div>
+<div class="note">校正前請先接上感應器（LOAD CELL），並測試 AD 值。如未接上感應器，顯示器不能歸零，請注意。</div>
+<ol class="steps">
+  <li>開機後按 <kbd>待機</kbd>，螢幕消失</li>
+  <li>按 <kbd>單位切換</kbd> 鍵不放</li>
+  <li>再按 <kbd>待機</kbd>，螢幕顯示 <strong>AD 值</strong></li>
+</ol></div>
+<div class="sec"><div class="sh">AD 值正常範圍</div>
+<div class="tbl-wrap"><table>
+<tr><th>項目</th><th>數值</th></tr>
+<tr><td>正常值</td><td><strong>1500 ～ 20000</strong></td></tr>
+<tr><td>最低值不可低於</td><td><strong>200</strong></td></tr>
+<tr><td>最高值</td><td><strong>130000</strong></td></tr>
+</table></div>
+<div class="warn" style="margin-top:10px">AD 值太低時，請於 EXC(+) 與 SIG(+) 跨接 100K ～ 500K 電阻<br>AD 值太高時，請於 EXC(+) 與 SIG(−) 跨接 100K ～ 500K 電阻</div>
+<div class="tip">如欲解除 AD 值，按 <kbd>待機</kbd> 二次，即可恢復正常</div></div>`},
+
+  {tab:'最大秤量/感量設定', title:'LAD-1 系列最大秤量、最小感量、小數點設定步驟', body:`
+<div class="sec"><div class="sh">設定步驟</div>
+<ol class="steps">
+  <li>開機，螢幕歸零後</li>
+  <li>按 <kbd>待機</kbd> 鍵，螢幕無顯示</li>
+  <li>按 <kbd>歸零</kbd> 鍵不放，再按 <kbd>待機</kbd> 鍵，螢幕顯示 <strong>"SYS"</strong>，顯示 <strong>F0</strong></li>
+  <li>按 <kbd>歸零</kbd> 鍵，顯示 0000 "0"</li>
+  <li>按 <kbd>單位切換</kbd> 鍵（＋）3次，顯示 0000 "3"</li>
+  <li>按 <kbd>淨重/總重</kbd> 鍵（→）1次，顯示 000 "0" 3</li>
+  <li>按 <kbd>單位切換</kbd> 鍵（＋）2次，顯示 000 "2" 3</li>
+  <li>按 <kbd>淨重/總重</kbd> 鍵（←）1次，顯示 00 "0" 23</li>
+  <li>按 <kbd>單位切換</kbd> 鍵（＋）1次，顯示 00 "1" 23</li>
+  <li>按 <kbd>歸零</kbd> 鍵，顯示 <strong>CAL</strong>（重量校正）</li>
+  <li>按 <kbd>單位切換</kbd> 鍵，顯示 <strong>dp</strong>（小數點設定）</li>
+  <li>按 <kbd>歸零</kbd> 鍵，顯示 <strong>0</strong>（沒有小數點）</li>
+  <li>按 <kbd>單位切換</kbd> 鍵，顯示 <strong>0.0</strong>（小數點 1 位）</li>
+  <li>按 <kbd>單位切換</kbd> 鍵，顯示 <strong>0.00</strong>（小數點 2 位）</li>
+  <li>按 <kbd>單位切換</kbd> 鍵，顯示 <strong>0.000</strong>（小數點 3 位）</li>
+  <li>選擇完成後，按 <kbd>歸零</kbd> 鍵，顯示 <strong>CAP</strong>（最大秤量設定）</li>
+  <li>按 <kbd>歸零</kbd> 鍵，顯示 0000 "0"，利用 <kbd>+</kbd>、<kbd>−</kbd>、<kbd>←</kbd>、<kbd>→</kbd> 鍵輸入最大秤量，最高可設定 99999，完成後</li>
+  <li>按 <kbd>歸零</kbd> 鍵，顯示 <strong>dI</strong>（最小感量設定）</li>
+  <li>按 <kbd>歸零</kbd> 鍵，顯示 "1"</li>
+  <li>按 <kbd>單位切換</kbd> 顯示 "2"；再按顯示 "5"；再按顯示 "10"；再按顯示 "20"；再按顯示 "50"，選擇完成後</li>
+  <li>按 <kbd>歸零</kbd> 鍵，顯示 <strong>"ENd"</strong></li>
+  <li>按 <kbd>歸零</kbd> 鍵，顯示 "0"，表示恢復正常，設定完成</li>
+</ol></div>`},
+
+  {tab:'校正步驟', title:'LAD-1 系列校正步驟', body:`
+<div class="sec"><div class="sh">（一）校正方法一</div>
+<ol class="steps">
+  <li>開機歸零後</li>
+  <li>按 <kbd>待機</kbd> 鍵，螢幕無顯示</li>
+  <li>按 <kbd>單位切換</kbd> 鍵不放，再按 <kbd>待機</kbd> 鍵，顯示 <strong>AD 值</strong>，正常範圍 50 ～ 20000</li>
+  <li>按 <kbd>待機</kbd> 鍵，螢幕無顯示</li>
+  <li>按 <kbd>歸零</kbd> 鍵不放，再按 <kbd>待機</kbd> 鍵，顯示 <strong>"SYS"</strong>，再顯示 <strong>F0</strong></li>
+  <li>按 <kbd>設定</kbd> 鍵，顯示 <strong>"CAL"</strong>，此時秤上面應淨空，並保持穩定</li>
+  <li>按 <kbd>歸零</kbd> 鍵，顯示 <strong>"ZERO"</strong>，再顯示內部值，此時為零點校正，約 3 ～ 5 秒，顯示 0000 "0"，利用 <kbd>+</kbd>、<kbd>−</kbd>、<kbd>←</kbd>、<kbd>→</kbd> 鍵輸入法碼重量，並放上法碼，按 <kbd>歸零</kbd> 鍵，顯示 <strong>"LOAd"</strong>，再顯示內部值，約 2 ～ 5 秒，顯示法碼重量，並完成校正</li>
+</ol></div>
+<div class="sec"><div class="sh">（二）校正方法二</div>
+<ol class="steps">
+  <li>開機螢幕歸零</li>
+  <li>按 <kbd>歸零</kbd> 鍵不放約 7 ～ 10 秒，螢幕顯示 <strong>"CAL"</strong></li>
+  <li>此時秤台上應無物，再按 <kbd>歸零</kbd> 鍵，螢幕顯示 <strong>"ZERO"</strong>，再顯示內部值，5 ～ 10 秒後再顯示 0000 "0"，放上標準砝碼</li>
+  <li>利用功能鍵輸入欲校正之砝碼重量</li>
+  <li>按 <kbd>歸零</kbd> 鍵，顯示 <strong>"LOAd"</strong>，再顯示內部值，再顯示校正之重量，校正完成</li>
+</ol></div>`},
+
+  {tab:'內部功能 F0–F15', title:'LAD-1 系列內部功能', body:`
+<div class="sec"><div class="sh">進入內部功能步驟</div>
+<ol class="steps">
+  <li>開機歸零</li>
+  <li>按 <kbd>待機</kbd> 鍵，螢幕無顯示</li>
+  <li>按 <kbd>歸零</kbd> 鍵不放，再按 <kbd>待機</kbd> 鍵，顯示 SYS，再顯示 <strong>F0</strong></li>
+  <li>按 <kbd>單位切換</kbd> 鍵顯示 F1，按 <kbd>歸零</kbd> 顯示 0，按 <kbd>單位切換</kbd> 可選擇下表單位（出廠設定為 0）</li>
+</ol>
+<div class="note">當螢幕顯示 F0 ～ F15、CAL 如不需作功能調整，按 <kbd>待機</kbd> 鍵二次，顯示器即恢復正常</div></div>
+<div class="sec"><div class="sh">F0 — 密碼輸入</div>
+<p class="t">輸入 <strong>00123</strong> 可設 dp（小數點設定）、CAP（最大秤量設定）、di（最小刻度設定）、CAL（校正）</p></div>
+<div class="sec"><div class="sh">F1 — 零點遮沒（F1 及 F2 勿同時開啟）</div>
+<p class="t">可選擇 0 ～ 10 格刻度，預設 0 刻度</p></div>
+<div class="sec"><div class="sh">F2 — 穩定遮沒</div>
+<p class="t">可選擇 0 ～ 9 刻度，預設 0 刻度</p></div>
+<div class="sec"><div class="sh">F3 — 單位轉換</div>
+<div class="tbl-wrap"><table>
+<tr><th>設定值</th><th>功能</th></tr>
+<tr><td>0（預設）</td><td>公斤</td></tr>
+<tr><td>1</td><td>公斤／台斤</td></tr>
+<tr><td>2</td><td>公斤／磅</td></tr>
+</table></div></div>
+<div class="sec"><div class="sh">F4 — 自動歸零（預設 0，自動追蹤環境變化）</div>
+<div class="tbl-wrap"><table>
+<tr><th>代碼</th><th>說明</th><th>代碼</th><th>說明</th><th>代碼</th><th>說明</th></tr>
+<tr><td>1d-2</td><td>兩秒一刻度</td><td>7d-2</td><td>兩秒七刻度</td><td>4d-1</td><td>一秒四刻度</td></tr>
+<tr><td>2d-2</td><td>兩秒兩刻度</td><td>8d-2</td><td>兩秒八刻度</td><td>5d-1</td><td>一秒五刻度</td></tr>
+<tr><td>3d-2</td><td>兩秒三刻度</td><td>9d-2</td><td>兩秒九刻度</td><td>6d-1</td><td>一秒六刻度</td></tr>
+<tr><td>4d-2</td><td>兩秒四刻度</td><td>1d-1</td><td>一秒一刻度</td><td>7d-1</td><td>一秒七刻度</td></tr>
+<tr><td>5d-2</td><td>兩秒五刻度</td><td>2d-1</td><td>一秒兩刻度</td><td>8d-1</td><td>一秒八刻度</td></tr>
+<tr><td>6d-2</td><td>兩秒六刻度</td><td>3d-1</td><td>一秒三刻度</td><td>9d-1</td><td>一秒九刻度</td></tr>
+</table></div></div>
+<div class="sec"><div class="sh">F5 — RS232 鮑率設定</div>
+<p class="t">1200（預設）/ 2400 / 4800 / 9600 / 19200 / 28800</p></div>
+<div class="sec"><div class="sh">F6 — RS23 輸出選擇（皆有 OP-5）</div>
+<div class="tbl-wrap"><table>
+<tr><th>值</th><th>格式</th><th>值</th><th>格式</th></tr>
+<tr><td>0</td><td>關（預設，只有 OP-5）</td><td>7</td><td>LT(E,7,1)</td></tr>
+<tr><td>1</td><td>立昌(E,7,1)</td><td>8</td><td>LT(O,7,1)</td></tr>
+<tr><td>2</td><td>立昌(O,7,1)</td><td>9</td><td>LT(N,8,1)</td></tr>
+<tr><td>3</td><td>立昌(N,8,1)</td><td>10</td><td>UWE(E,7,1)</td></tr>
+<tr><td>4</td><td>EX(E,7,1)</td><td>11</td><td>UWE(O,7,1)</td></tr>
+<tr><td>5</td><td>EX(O,7,1)</td><td>12</td><td>UWE(N,8,1)</td></tr>
+<tr><td>6</td><td>EX(N,8,1)</td><td></td><td></td></tr>
+</table></div></div>
+<div class="sec"><div class="sh">F7 — 開機循環</div><p class="t">0：關（預設）&nbsp;&nbsp; 1：開</p></div>
+<div class="sec"><div class="sh">F8 — 零點記憶</div><p class="t">0：關（預設）&nbsp;&nbsp; 1：開</p></div>
+<div class="sec"><div class="sh">F9 — 歸零範圍</div><p class="t">0：全秤量（預設）&nbsp;&nbsp; 1:1% / 2:2% / 3:3% / 4:4% / 5:5%</p></div>
+<div class="sec"><div class="sh">F10 — 睡眠設定</div><p class="t">0：關（預設）&nbsp;&nbsp; 1:30秒 &nbsp;&nbsp; 2:1分 &nbsp;&nbsp; 3:2分 &nbsp;&nbsp; 4:5分 &nbsp;&nbsp; 5:10分 &nbsp;&nbsp; 6:20分</p></div>
+<div class="sec"><div class="sh">F11 — 電量顯示</div><p class="t">0：開（預設）&nbsp;&nbsp; 1：關 有偵測 &nbsp;&nbsp; 2：關 無偵測</p></div>
+<div class="sec"><div class="sh">F12 — 顯示速度</div><p class="t">0：最快（預設）&nbsp;&nbsp; 1 ～ 9：數字越大顯示速度越慢</p></div>
+<div class="sec"><div class="sh">F13 — 扣重功能設定</div>
+<div class="tbl-wrap"><table>
+<tr><th>值</th><th>功能</th></tr>
+<tr><td>0（預設）</td><td>零點按下扣重或歸零，取消扣重功能；長按扣重，取消扣重功能</td></tr>
+<tr><td>1</td><td>歸零按下回到原扣重值；長按扣重，取消扣重功能</td></tr>
+</table></div></div>
+<div class="sec"><div class="sh">F14 — 重量不穩定扣重及歸零功能</div><p class="t">0：有動作（預設）&nbsp;&nbsp; 1：無動作</p></div>
+<div class="sec"><div class="sh">F15 — RS232 輸出方式選擇</div><p class="t">0：連續（預設）&nbsp;&nbsp; 1：按下設定鍵傳送</p></div>
+<div class="sec"><div class="sh">後續</div>
+<p class="t">四、按 <kbd>歸零</kbd> 鍵，顯示 <strong>CAL</strong>（請參考校正步驟）</p>
+<p class="t">五、按 <kbd>歸零</kbd> 鍵，顯示 <strong>F0</strong>。（按 <kbd>歸零</kbd> 鍵，顯示 0000"0"，輸入 00123，可做小數點最大秤量，最小感量設定）</p></div>`},
+
+  {tab:'RS-232 傳送格式', title:'LAD-1 系列顯示器 RS-232 傳送格式', body:`
+<div class="sec"><div class="sh">通訊規格</div>
+<div class="tbl-wrap"><table>
+<tr><th>項目</th><th>規格</th></tr>
+<tr><td>Mode</td><td>EIA RS-232C-12V</td></tr>
+<tr><td>Baud Rate</td><td>1200 / 2400 / 4800 / 9600 BPS</td></tr>
+<tr><td>Data</td><td>7 / 8 Bits</td></tr>
+<tr><td>Parity</td><td>None / Even / Odd</td></tr>
+<tr><td>Stop</td><td>1</td></tr>
+<tr><td>Code</td><td>ASCII</td></tr>
+</table></div></div>
+<div class="sec"><div class="sh">資料格式</div>
+<div class="frame">
+<div class="fcc h1">S<br>T</div><div class="fcc h1">,</div>
+<div class="fcc h2">N<br>T</div><div class="fcc h2">,</div>
+<div class="fcc">±</div><div class="fcc">1</div><div class="fcc">2</div><div class="fcc">3</div>
+<div class="fcc">.</div><div class="fcc">4</div><div class="fcc">5</div><div class="fcc">6</div>
+<div class="fcc">K</div><div class="fcc">g</div>
+<div class="fcc en">CR</div><div class="fcc en">LF</div>
+</div>
+<div class="tbl-wrap"><table>
+<tr><th>欄位</th><th>說明</th></tr>
+<tr><td>Header 1：<strong>ST</strong></td><td>穩定</td></tr>
+<tr><td>Header 1：<strong>US</strong></td><td>不穩定</td></tr>
+<tr><td>Header 2：<strong>NT</strong></td><td>淨重</td></tr>
+</table></div></div>
+<div class="sec"><div class="sh">傳送方式</div><p class="t">連續送／按鍵送</p></div>`}
+ ]
+},
+
+en:{
+ title:'LAD-1 Series Display — Function Setup & Calibration Manual', sub:'Electronic Scale Operation Manual',
+ pages:[
+  {tab:'1. Product & Keys', title:'Display Key Function Operation', body:`
+<div class="sec"><div class="sh">I. Product Description</div>
+<p class="t">This electronic platform scale uses high-precision Load Cells combined with advanced microprocessor technology. Suitable for weighing goods — cordless, portable, shock-resistant, with ultra-bright LED display for accurate, error-free readings.</p></div>
+<div class="sec"><div class="sh">II. Button Functions</div>
+<div class="sub">1. Power Switch</div><p class="t">Turns power on/off.</p>
+<div class="sub">2. Standby</div><p class="t">Turns off the display while the scale remains active.</p>
+<div class="sub">3. Unit Switch</div><p class="t">Switches between kg / catty / lb.</p>
+<div class="sub">4. Set <span class="tag">Pre-Set Alarm</span></div>
+<p class="t">1. Place an item on scale and press — alarm LED lights. Beep sounds whenever weight equals or exceeds that reference. Press at zero to clear; long-press to cancel (display shows Clear).</p>
+<p class="t">2. a. Press Standby key, then:</p>
+<ol class="steps">
+  <li>Hold <kbd>Set</kbd>, press <kbd>Standby</kbd> → shows <strong>SET</strong></li>
+  <li>Press <kbd>Zero</kbd> → shows 0000"0"</li>
+  <li>Use <kbd>+</kbd> <kbd>−</kbd> <kbd>←</kbd> <kbd>→</kbd> to enter alarm weight</li>
+  <li>Press <kbd>Zero</kbd> to confirm</li>
+  <li>Buzzer sounds when weight exceeds set value</li>
+  <li>Setting retained in memory after power-off</li>
+</ol>
+<div class="sub">5. Net / Gross</div><p class="t">Press to show gross weight (Gross LED on). Press again to show net weight (Gross LED off).</p>
+<div class="sub">6. Tare <span class="tag">Pre-Tare</span></div>
+<p class="t">1. Press to tare a container (Tare LED on). Removing container shows negative value. Press again to clear. Long-press to cancel (display shows Clear).</p>
+<p class="t">2. a. Press Standby key, then:</p>
+<ol class="steps">
+  <li>Hold <kbd>Tare</kbd>, press <kbd>Standby</kbd> → shows <strong>Tare</strong></li>
+  <li>Press <kbd>Zero</kbd> → shows 0000"0"</li>
+  <li>Use <kbd>+</kbd> <kbd>−</kbd> <kbd>←</kbd> <kbd>→</kbd> to enter tare weight</li>
+  <li>Press <kbd>Zero</kbd> to confirm</li>
+  <li>Negative reading at startup indicates active pre-tare value</li>
+  <li>Pre-tare value retained in memory after power-off</li>
+</ol>
+<div class="sub">7. Zero</div><p class="t">Zeros out residual value on display.</p></div>`},
+  {tab:'2. Battery & Power', title:'Battery & Charging Instructions', body:`
+<div class="sec"><div class="sh">III. Low Battery Warning (DC Battery)</div>
+<p class="t">1. Uses maintenance-free rechargeable battery (6V/4AH). When low, Power LED flashes — battery below <strong>5.7V</strong>, charge immediately. If battery drops below <strong>5.4V</strong>, display shows <strong>Lob−−</strong> — charge immediately to prevent over-discharge damage.</p>
+<p class="t">2. If display fails to turn on after powering on, battery may be damaged — send to dealer for service.</p></div>
+<div class="sec"><div class="sh">IV. Charging Instructions (DC Battery)</div>
+<p class="t">1. Battery supports <strong>50 to 60 hours</strong> continuous use. Charge during idle time or at least once every <strong>48 hours (one week)</strong> to extend battery life.</p>
+<p class="t">2. Always use the correct rated power supply when charging to prevent damage.</p>
+<p class="t">3. Charging status shown by indicator: when fully charged, indicator changes from <strong>red to green</strong>.</p></div>`},
+  {tab:'3. AD Value Test', title:'AD Value Test', body:`
+<div class="sec"><div class="sh">Load Cell Wiring</div>
+<div class="tbl-wrap"><table>
+<tr><th>Terminal</th><th>Signal</th></tr>
+<tr><td><span class="fc">1</span></td><td>V+ (E+)</td></tr>
+<tr><td><span class="fc">2</span></td><td>V− (E−)</td></tr>
+<tr><td><span class="fc">3</span></td><td>S+</td></tr>
+<tr><td><span class="fc">4</span></td><td>S−</td></tr>
+</table></div></div>
+<div class="sec"><div class="sh">AD Value Test Procedure</div>
+<div class="note">Connect Load Cell before calibration and verify AD value. Without Load Cell connected, the display cannot be zeroed.</div>
+<ol class="steps">
+  <li>Power on, press <kbd>Standby</kbd> — display off</li>
+  <li>Hold <kbd>Unit Switch</kbd> key</li>
+  <li>Press <kbd>Standby</kbd> — display shows <strong>AD value</strong></li>
+</ol></div>
+<div class="sec"><div class="sh">Normal AD Value Ranges</div>
+<div class="tbl-wrap"><table>
+<tr><th>Category</th><th>Value</th></tr>
+<tr><td>Normal range</td><td><strong>1500 ~ 20000</strong></td></tr>
+<tr><td>Minimum (must not fall below)</td><td><strong>200</strong></td></tr>
+<tr><td>Maximum</td><td><strong>130000</strong></td></tr>
+</table></div>
+<div class="warn" style="margin-top:10px">AD too low: bridge 100K–500K resistor between EXC(+) and SIG(+).<br>AD too high: bridge 100K–500K resistor between EXC(+) and SIG(−).</div>
+<div class="tip">To exit AD value mode, press <kbd>Standby</kbd> twice to return to normal.</div></div>`},
+  {tab:'4. Scale Setup', title:'Max Capacity · Min Division · Decimal Point Setup', body:`
+<div class="sec"><div class="sh">Setup Procedure</div>
+<ol class="steps">
+  <li>Power on, wait for display to zero</li>
+  <li>Press <kbd>Standby</kbd> — display off</li>
+  <li>Hold <kbd>Zero</kbd>, press <kbd>Standby</kbd> → shows <strong>"SYS"</strong>, then <strong>F0</strong></li>
+  <li>Press <kbd>Zero</kbd> → shows 0000 "0"</li>
+  <li>Press <kbd>Unit Switch</kbd>(+) 3× → shows 0000 "3"</li>
+  <li>Press <kbd>Net/Gross</kbd>(→) 1× → shows 000 "0" 3</li>
+  <li>Press <kbd>Unit Switch</kbd>(+) 2× → shows 000 "2" 3</li>
+  <li>Press <kbd>Net/Gross</kbd>(←) 1× → shows 00 "0" 23</li>
+  <li>Press <kbd>Unit Switch</kbd>(+) 1× → shows 00 "1" 23</li>
+  <li>Press <kbd>Zero</kbd> → shows <strong>CAL</strong></li>
+  <li>Press <kbd>Unit Switch</kbd> → shows <strong>dp</strong> (decimal point)</li>
+  <li>Press <kbd>Zero</kbd> → shows <strong>0</strong> (no decimal)</li>
+  <li>Press <kbd>Unit Switch</kbd> → shows <strong>0.0</strong> (1 decimal place)</li>
+  <li>Press <kbd>Unit Switch</kbd> → shows <strong>0.00</strong> (2 decimal places)</li>
+  <li>Press <kbd>Unit Switch</kbd> → shows <strong>0.000</strong> (3 decimal places)</li>
+  <li>After selection, press <kbd>Zero</kbd> → shows <strong>CAP</strong> (max capacity)</li>
+  <li>Press <kbd>Zero</kbd> → shows 0000 "0"; enter max capacity with <kbd>+</kbd> <kbd>−</kbd> <kbd>←</kbd> <kbd>→</kbd> (max 99999)</li>
+  <li>Press <kbd>Zero</kbd> → shows <strong>dI</strong> (min division)</li>
+  <li>Press <kbd>Zero</kbd> → shows "1"</li>
+  <li>Press <kbd>Unit Switch</kbd> to cycle: "2" → "5" → "10" → "20" → "50"</li>
+  <li>Press <kbd>Zero</kbd> → shows <strong>"ENd"</strong></li>
+  <li>Press <kbd>Zero</kbd> → shows "0", setup complete</li>
+</ol></div>`},
+  {tab:'5. Calibration', title:'Calibration Procedures', body:`
+<div class="sec"><div class="sh">Method 1 — Full Calibration</div>
+<ol class="steps">
+  <li>Power on, wait for zero</li>
+  <li>Press <kbd>Standby</kbd> — display off</li>
+  <li>Hold <kbd>Unit Switch</kbd>, press <kbd>Standby</kbd> → shows <strong>AD value</strong> (normal: 50–20000)</li>
+  <li>Press <kbd>Standby</kbd> — display off</li>
+  <li>Hold <kbd>Zero</kbd>, press <kbd>Standby</kbd> → shows <strong>"SYS"</strong>, then <strong>F0</strong></li>
+  <li>Press <kbd>Set</kbd> → shows <strong>"CAL"</strong>. Platform must be empty and stable.</li>
+  <li>Press <kbd>Zero</kbd> → shows <strong>"ZERO"</strong>, then internal value. After 3–5 sec zero-point calibration, shows 0000 "0". Enter calibration weight with <kbd>+</kbd> <kbd>−</kbd> <kbd>←</kbd> <kbd>→</kbd>, place weight on platform. Press <kbd>Zero</kbd> → shows <strong>"LOAd"</strong>, then internal value. After 2–5 sec, shows calibration weight. Calibration complete.</li>
+</ol></div>
+<div class="sec"><div class="sh">Method 2 — Quick Calibration</div>
+<ol class="steps">
+  <li>Power on, wait for zero</li>
+  <li>Hold <kbd>Zero</kbd> for 7–10 seconds → shows <strong>"CAL"</strong></li>
+  <li>Platform must be empty. Press <kbd>Zero</kbd> → shows <strong>"ZERO"</strong>, then internal value. After 5–10 sec shows 0000 "0". Place calibration weight.</li>
+  <li>Enter calibration weight using function keys</li>
+  <li>Press <kbd>Zero</kbd> → shows <strong>"LOAd"</strong>, then internal value, then calibration weight. Complete.</li>
+</ol></div>`},
+  {tab:'6. Internal Settings F0–F15', title:'Internal Function Settings', body:`
+<div class="sec"><div class="sh">Accessing Internal Functions</div>
+<ol class="steps">
+  <li>Power on and zero</li>
+  <li>Press <kbd>Standby</kbd> — display off</li>
+  <li>Hold <kbd>Zero</kbd>, press <kbd>Standby</kbd> → shows SYS, then <strong>F0</strong></li>
+  <li>Press <kbd>Unit Switch</kbd> to navigate; press <kbd>Zero</kbd> to enter; press <kbd>Unit Switch</kbd> to select option (factory default: 0)</li>
+</ol>
+<div class="note">If no adjustment needed at F0–F15 or CAL screens, press <kbd>Standby</kbd> twice to return to normal.</div></div>
+<div class="sec"><div class="sh">F0 — Password</div><p class="t">Enter <strong>00123</strong> to access dp / CAP / di / CAL</p></div>
+<div class="sec"><div class="sh">F1 — Zero Blanking (do not enable F1 &amp; F2 simultaneously)</div><p class="t">0–10 divisions. Default: 0</p></div>
+<div class="sec"><div class="sh">F2 — Stability Blanking</div><p class="t">0–9 divisions. Default: 0</p></div>
+<div class="sec"><div class="sh">F3 — Unit Conversion</div>
+<div class="tbl-wrap"><table>
+<tr><th>Value</th><th>Unit</th></tr>
+<tr><td>0 (default)</td><td>kg</td></tr>
+<tr><td>1</td><td>kg / catty</td></tr>
+<tr><td>2</td><td>kg / lb</td></tr>
+</table></div></div>
+<div class="sec"><div class="sh">F4 — Auto Zero Tracking (default: 0, auto-tracks environment changes)</div>
+<div class="tbl-wrap"><table>
+<tr><th>Code</th><th>Rate</th><th>Code</th><th>Rate</th><th>Code</th><th>Rate</th></tr>
+<tr><td>1d-2</td><td>1 div/2s</td><td>7d-2</td><td>7 div/2s</td><td>4d-1</td><td>4 div/1s</td></tr>
+<tr><td>2d-2</td><td>2 div/2s</td><td>8d-2</td><td>8 div/2s</td><td>5d-1</td><td>5 div/1s</td></tr>
+<tr><td>3d-2</td><td>3 div/2s</td><td>9d-2</td><td>9 div/2s</td><td>6d-1</td><td>6 div/1s</td></tr>
+<tr><td>4d-2</td><td>4 div/2s</td><td>1d-1</td><td>1 div/1s</td><td>7d-1</td><td>7 div/1s</td></tr>
+<tr><td>5d-2</td><td>5 div/2s</td><td>2d-1</td><td>2 div/1s</td><td>8d-1</td><td>8 div/1s</td></tr>
+<tr><td>6d-2</td><td>6 div/2s</td><td>3d-1</td><td>3 div/1s</td><td>9d-1</td><td>9 div/1s</td></tr>
+</table></div></div>
+<div class="sec"><div class="sh">F5 — RS232 Baud Rate</div><p class="t">1200 (default) / 2400 / 4800 / 9600 / 19200 / 28800</p></div>
+<div class="sec"><div class="sh">F6 — RS232 Output Format (all include OP-5)</div>
+<div class="tbl-wrap"><table>
+<tr><th>Value</th><th>Format</th><th>Value</th><th>Format</th></tr>
+<tr><td>0</td><td>Off (default, OP-5 only)</td><td>7</td><td>LT(E,7,1)</td></tr>
+<tr><td>1</td><td>LiChang(E,7,1)</td><td>8</td><td>LT(O,7,1)</td></tr>
+<tr><td>2</td><td>LiChang(O,7,1)</td><td>9</td><td>LT(N,8,1)</td></tr>
+<tr><td>3</td><td>LiChang(N,8,1)</td><td>10</td><td>UWE(E,7,1)</td></tr>
+<tr><td>4</td><td>EX(E,7,1)</td><td>11</td><td>UWE(O,7,1)</td></tr>
+<tr><td>5</td><td>EX(O,7,1)</td><td>12</td><td>UWE(N,8,1)</td></tr>
+<tr><td>6</td><td>EX(N,8,1)</td><td></td><td></td></tr>
+</table></div></div>
+<div class="sec"><div class="sh">F7 — Power-On Loop</div><p class="t">0: Off (default) &nbsp; 1: On</p></div>
+<div class="sec"><div class="sh">F8 — Zero Memory</div><p class="t">0: Off (default) &nbsp; 1: On</p></div>
+<div class="sec"><div class="sh">F9 — Zero Range</div><p class="t">0: Full capacity (default) &nbsp; 1:1% / 2:2% / 3:3% / 4:4% / 5:5%</p></div>
+<div class="sec"><div class="sh">F10 — Sleep Timer</div><p class="t">0: Off (default) &nbsp; 1:30s &nbsp; 2:1min &nbsp; 3:2min &nbsp; 4:5min &nbsp; 5:10min &nbsp; 6:20min</p></div>
+<div class="sec"><div class="sh">F11 — Battery Display</div><p class="t">0: On (default) &nbsp; 1: Off w/ detect &nbsp; 2: Off w/o detect</p></div>
+<div class="sec"><div class="sh">F12 — Display Speed</div><p class="t">0: Fastest (default) &nbsp; 1–9: Higher = slower</p></div>
+<div class="sec"><div class="sh">F13 — Tare Function</div>
+<div class="tbl-wrap"><table>
+<tr><th>Value</th><th>Behavior</th></tr>
+<tr><td>0 (default)</td><td>Pressing Zero at tare or pressing Zero cancels tare; long-press Tare cancels tare</td></tr>
+<tr><td>1</td><td>Pressing Zero restores original tare value; long-press Tare cancels tare</td></tr>
+</table></div></div>
+<div class="sec"><div class="sh">F14 — Unstable Tare/Zero Action</div><p class="t">0: Active (default) &nbsp; 1: Inactive</p></div>
+<div class="sec"><div class="sh">F15 — RS232 Output Mode</div><p class="t">0: Continuous (default) &nbsp; 1: Send on key press</p></div>`},
+  {tab:'7. RS-232 Format', title:'RS-232 Data Transmission Format', body:`
+<div class="sec"><div class="sh">Communication Specs</div>
+<div class="tbl-wrap"><table>
+<tr><th>Parameter</th><th>Value</th></tr>
+<tr><td>Mode</td><td>EIA RS-232C-12V</td></tr>
+<tr><td>Baud Rate</td><td>1200 / 2400 / 4800 / 9600 BPS</td></tr>
+<tr><td>Data</td><td>7 / 8 Bits</td></tr>
+<tr><td>Parity</td><td>None / Even / Odd</td></tr>
+<tr><td>Stop</td><td>1</td></tr>
+<tr><td>Code</td><td>ASCII</td></tr>
+</table></div></div>
+<div class="sec"><div class="sh">Data Frame</div>
+<div class="frame">
+<div class="fcc h1">S<br>T</div><div class="fcc h1">,</div>
+<div class="fcc h2">N<br>T</div><div class="fcc h2">,</div>
+<div class="fcc">±</div><div class="fcc">1</div><div class="fcc">2</div><div class="fcc">3</div>
+<div class="fcc">.</div><div class="fcc">4</div><div class="fcc">5</div><div class="fcc">6</div>
+<div class="fcc">K</div><div class="fcc">g</div>
+<div class="fcc en">CR</div><div class="fcc en">LF</div>
+</div>
+<div class="tbl-wrap"><table>
+<tr><th>Field</th><th>Description</th></tr>
+<tr><td>Header 1: <strong>ST</strong></td><td>Stable</td></tr>
+<tr><td>Header 1: <strong>US</strong></td><td>Unstable</td></tr>
+<tr><td>Header 2: <strong>NT</strong></td><td>Net weight</td></tr>
+</table></div></div>
+<div class="sec"><div class="sh">Transmission Mode</div><p class="t">Continuous / Key-triggered</p></div>`}
+ ]
+},
+
+ja:{
+ title:'LAD-1 シリーズ表示器 機能設定・校正説明書', sub:'電子台秤 操作マニュアル',
+ pages:[
+  {tab:'1. 製品・ボタン説明', title:'表示器キー機能操作説明', body:`
+<div class="sec"><div class="sh">一、製品説明</div>
+<p class="t">本電子台秤は高精度ロードセル（LOAD CELL）と先進マイコン技術を組み合わせた製品です。商品計量に適しており、AC電源不要（コードレス）、機動性・耐衝撃性に優れ、超高輝度 LED ディスプレイで正確な計量が可能です。</p></div>
+<div class="sec"><div class="sh">二、ボタン機能説明</div>
+<div class="sub">1. 電源スイッチ</div><p class="t">電源のオン・オフ</p>
+<div class="sub">2. スタンバイ</div><p class="t">計量動作中に画面のみ消灯</p>
+<div class="sub">3. 単位切替</div><p class="t">kg ／ 台斤 ／ ポンド の切り替え</p>
+<div class="sub">4. 設定 <span class="tag">プリセット警告</span></div>
+<p class="t">1. 計量物を載せてキーを押すと警告 LED 点灯。以降その重量以上でブザー鳴動。ゼロ時に再押しでクリア。長押しでキャンセル（Clear 表示）。</p>
+<p class="t">2. a. スタンバイキーを押した後：</p>
+<ol class="steps">
+  <li><kbd>設定</kbd> を押したまま <kbd>スタンバイ</kbd> → <strong>SET</strong> 表示</li>
+  <li><kbd>ゼロ</kbd> → 0000"0" 表示</li>
+  <li><kbd>+</kbd> <kbd>−</kbd> <kbd>←</kbd> <kbd>→</kbd> で警告重量を入力</li>
+  <li><kbd>ゼロ</kbd> で確定</li>
+  <li>設定値超過でブザー鳴動</li>
+  <li>設定値は電源オフ後もメモリ保持</li>
+</ol>
+<div class="sub">5. 正味／総重</div><p class="t">押すと総重量表示（総重 LED 点灯）。再押しで正味重量（総重 LED 消灯）。</p>
+<div class="sub">6. 風袋 <span class="tag">プリセット風袋</span></div>
+<p class="t">1. 押すと容器風袋引き（風袋 LED 点灯）。容器を外すと負の値。再押しでクリア。長押しでキャンセル（Clear 表示）。</p>
+<p class="t">2. a. スタンバイキーを押した後：</p>
+<ol class="steps">
+  <li><kbd>風袋</kbd> を押したまま <kbd>スタンバイ</kbd> → <strong>Tare</strong> 表示</li>
+  <li><kbd>ゼロ</kbd> → 0000"0" 表示</li>
+  <li><kbd>+</kbd> <kbd>−</kbd> <kbd>←</kbd> <kbd>→</kbd> で風袋重量を入力</li>
+  <li><kbd>ゼロ</kbd> で確定</li>
+  <li>起動時に負の値が表示 → プリセット風袋が有効</li>
+  <li>プリセット風袋値は電源オフ後もメモリ保持</li>
+</ol>
+<div class="sub">7. ゼロ</div><p class="t">画面の残留値をゼロに戻す</p></div>`},
+  {tab:'2. 電池・充電', title:'電力不足・充電説明', body:`
+<div class="sec"><div class="sh">三、電力不足時の注意（DC電池）</div>
+<p class="t">1. メンテナンスフリー充電式電池（6V/4AH）使用。電力不足時、Power ランプが点滅 → 電池が <strong>5.7V</strong> 以下。直ちに充電。電池が <strong>5.4V</strong> 以下になると <strong>Lob−−</strong> 表示 → 直ちに充電（過放電防止）。</p>
+<p class="t">2. 電源投入後に画面が全く表示されない場合 → 電池損傷の可能性。販売店へ修理依頼。</p></div>
+<div class="sec"><div class="sh">四、充電方法（DC電池）</div>
+<p class="t">1. 連続使用 <strong>50〜60時間</strong>。電池寿命延長のため空き時間に充電、または <strong>48時間（1週間）以内</strong>に1回充電。</p>
+<p class="t">2. 指定の電源規格で正しく充電（誤使用は損傷の原因）。</p>
+<p class="t">3. 充電インジケーターで確認。充電完了時、ランプが<strong>赤から緑に変化</strong>。</p></div>`},
+  {tab:'3. AD値テスト', title:'AD 値テスト', body:`
+<div class="sec"><div class="sh">ロードセル配線</div>
+<div class="tbl-wrap"><table>
+<tr><th>端子番号</th><th>信号</th></tr>
+<tr><td><span class="fc">1</span></td><td>V＋（E＋）</td></tr>
+<tr><td><span class="fc">2</span></td><td>V－（E－）</td></tr>
+<tr><td><span class="fc">3</span></td><td>S＋</td></tr>
+<tr><td><span class="fc">4</span></td><td>S－</td></tr>
+</table></div></div>
+<div class="sec"><div class="sh">AD値テスト手順</div>
+<div class="note">校正前に必ずロードセルを接続し AD値を確認。未接続の場合ゼロ調整不可。</div>
+<ol class="steps">
+  <li>電源を入れ <kbd>スタンバイ</kbd> を押す → 画面消灯</li>
+  <li><kbd>単位切替</kbd> を押したまま保持</li>
+  <li><kbd>スタンバイ</kbd> → <strong>AD値</strong> 表示</li>
+</ol></div>
+<div class="sec"><div class="sh">AD値の正常範囲</div>
+<div class="tbl-wrap"><table>
+<tr><th>区分</th><th>数値</th></tr>
+<tr><td>正常範囲</td><td><strong>1500 〜 20000</strong></td></tr>
+<tr><td>最低値（以下は不可）</td><td><strong>200</strong></td></tr>
+<tr><td>最高値</td><td><strong>130000</strong></td></tr>
+</table></div>
+<div class="warn" style="margin-top:10px">AD値が低すぎる場合：EXC(+) と SIG(+) の間に 100K〜500K Ω 抵抗を接続<br>AD値が高すぎる場合：EXC(+) と SIG(−) の間に 100K〜500K Ω 抵抗を接続</div>
+<div class="tip"><kbd>スタンバイ</kbd> を2回押すと AD値モード終了・通常動作に復帰</div></div>`},
+  {tab:'4. 計量設定', title:'最大計量・最小目量・小数点設定手順', body:`
+<div class="sec"><div class="sh">設定手順</div>
+<ol class="steps">
+  <li>電源を入れゼロ確認</li>
+  <li><kbd>スタンバイ</kbd> → 画面消灯</li>
+  <li><kbd>ゼロ</kbd> を押したまま <kbd>スタンバイ</kbd> → <strong>"SYS"</strong> → <strong>F0</strong> 表示</li>
+  <li><kbd>ゼロ</kbd> → 0000 "0" 表示</li>
+  <li><kbd>単位切替</kbd>(＋) 3回 → 0000 "3"</li>
+  <li><kbd>正味/総重</kbd>(→) 1回 → 000 "0" 3</li>
+  <li><kbd>単位切替</kbd>(＋) 2回 → 000 "2" 3</li>
+  <li><kbd>正味/総重</kbd>(←) 1回 → 00 "0" 23</li>
+  <li><kbd>単位切替</kbd>(＋) 1回 → 00 "1" 23</li>
+  <li><kbd>ゼロ</kbd> → <strong>CAL</strong> 表示</li>
+  <li><kbd>単位切替</kbd> → <strong>dp</strong>（小数点設定）表示</li>
+  <li><kbd>ゼロ</kbd> → <strong>0</strong>（小数点なし）</li>
+  <li><kbd>単位切替</kbd> → <strong>0.0</strong>（小数点1桁）</li>
+  <li><kbd>単位切替</kbd> → <strong>0.00</strong>（小数点2桁）</li>
+  <li><kbd>単位切替</kbd> → <strong>0.000</strong>（小数点3桁）</li>
+  <li>選択後 <kbd>ゼロ</kbd> → <strong>CAP</strong>（最大計量設定）</li>
+  <li><kbd>ゼロ</kbd> → 0000 "0"；<kbd>+</kbd> <kbd>−</kbd> <kbd>←</kbd> <kbd>→</kbd> で最大計量入力（最大99999）</li>
+  <li><kbd>ゼロ</kbd> → <strong>dI</strong>（最小目量設定）</li>
+  <li><kbd>ゼロ</kbd> → "1"</li>
+  <li><kbd>単位切替</kbd> で順に選択："2"→"5"→"10"→"20"→"50"</li>
+  <li><kbd>ゼロ</kbd> → <strong>"ENd"</strong></li>
+  <li><kbd>ゼロ</kbd> → "0"、設定完了</li>
+</ol></div>`},
+  {tab:'5. 校正手順', title:'校正手順', body:`
+<div class="sec"><div class="sh">（一）方法1 — 完全校正</div>
+<ol class="steps">
+  <li>電源を入れゼロ確認</li>
+  <li><kbd>スタンバイ</kbd> → 画面消灯</li>
+  <li><kbd>単位切替</kbd> を押したまま <kbd>スタンバイ</kbd> → <strong>AD値</strong>（正常：50〜20000）</li>
+  <li><kbd>スタンバイ</kbd> → 画面消灯</li>
+  <li><kbd>ゼロ</kbd> を押したまま <kbd>スタンバイ</kbd> → <strong>"SYS"</strong> → <strong>F0</strong></li>
+  <li><kbd>設定</kbd> → <strong>"CAL"</strong>。秤台を空にして安定させる。</li>
+  <li><kbd>ゼロ</kbd> → <strong>"ZERO"</strong> → 内部値表示。3〜5秒後 0000 "0"。<kbd>+</kbd> <kbd>−</kbd> <kbd>←</kbd> <kbd>→</kbd> で分銅重量を入力、分銅を載せる。<kbd>ゼロ</kbd> → <strong>"LOAd"</strong> → 内部値表示。2〜5秒後、分銅重量表示。校正完了。</li>
+</ol></div>
+<div class="sec"><div class="sh">（二）方法2 — 簡易校正</div>
+<ol class="steps">
+  <li>電源を入れゼロ確認</li>
+  <li><kbd>ゼロ</kbd> を 7〜10秒長押し → <strong>"CAL"</strong></li>
+  <li>秤台空の状態で <kbd>ゼロ</kbd> → <strong>"ZERO"</strong> → 内部値。5〜10秒後 0000 "0"。分銅を載せる。</li>
+  <li>ファンクションキーで分銅重量を入力</li>
+  <li><kbd>ゼロ</kbd> → <strong>"LOAd"</strong> → 内部値 → 校正重量表示。校正完了。</li>
+</ol></div>`},
+  {tab:'6. 内部機能 F0–F15', title:'内部機能設定', body:`
+<div class="sec"><div class="sh">内部機能アクセス手順</div>
+<ol class="steps">
+  <li>電源を入れゼロ確認</li>
+  <li><kbd>スタンバイ</kbd> → 画面消灯</li>
+  <li><kbd>ゼロ</kbd> を押したまま <kbd>スタンバイ</kbd> → SYS → <strong>F0</strong></li>
+  <li><kbd>単位切替</kbd> でF1へ；<kbd>ゼロ</kbd> → 0表示；<kbd>単位切替</kbd> でオプション選択（出荷時設定：0）</li>
+</ol>
+<div class="note">F0〜F15 または CAL 画面で変更不要の場合は <kbd>スタンバイ</kbd> を2回押すと通常動作に戻ります。</div></div>
+<div class="sec"><div class="sh">F0 — パスワード</div><p class="t"><strong>00123</strong> で dp / CAP / di / CAL にアクセス</p></div>
+<div class="sec"><div class="sh">F1 — ゼロブランキング（F1 と F2 は同時に開かないこと）</div><p class="t">0〜10 目量。デフォルト：0</p></div>
+<div class="sec"><div class="sh">F2 — 安定ブランキング</div><p class="t">0〜9 目量。デフォルト：0</p></div>
+<div class="sec"><div class="sh">F3 — 単位変換</div>
+<div class="tbl-wrap"><table>
+<tr><th>設定値</th><th>単位</th></tr>
+<tr><td>0（デフォルト）</td><td>kg</td></tr>
+<tr><td>1</td><td>kg ／ 台斤</td></tr>
+<tr><td>2</td><td>kg ／ ポンド</td></tr>
+</table></div></div>
+<div class="sec"><div class="sh">F4 — 自動ゼロ追従（デフォルト0）</div>
+<div class="tbl-wrap"><table>
+<tr><th>コード</th><th>速度</th><th>コード</th><th>速度</th><th>コード</th><th>速度</th></tr>
+<tr><td>1d-2</td><td>2秒1目量</td><td>7d-2</td><td>2秒7目量</td><td>4d-1</td><td>1秒4目量</td></tr>
+<tr><td>2d-2</td><td>2秒2目量</td><td>8d-2</td><td>2秒8目量</td><td>5d-1</td><td>1秒5目量</td></tr>
+<tr><td>3d-2</td><td>2秒3目量</td><td>9d-2</td><td>2秒9目量</td><td>6d-1</td><td>1秒6目量</td></tr>
+<tr><td>4d-2</td><td>2秒4目量</td><td>1d-1</td><td>1秒1目量</td><td>7d-1</td><td>1秒7目量</td></tr>
+<tr><td>5d-2</td><td>2秒5目量</td><td>2d-1</td><td>1秒2目量</td><td>8d-1</td><td>1秒8目量</td></tr>
+<tr><td>6d-2</td><td>2秒6目量</td><td>3d-1</td><td>1秒3目量</td><td>9d-1</td><td>1秒9目量</td></tr>
+</table></div></div>
+<div class="sec"><div class="sh">F5 — ボーレート</div><p class="t">1200（デフォルト）/ 2400 / 4800 / 9600 / 19200 / 28800</p></div>
+<div class="sec"><div class="sh">F6 — RS232 出力選択（すべて OP-5 含む）</div>
+<div class="tbl-wrap"><table>
+<tr><th>値</th><th>フォーマット</th><th>値</th><th>フォーマット</th></tr>
+<tr><td>0</td><td>オフ（デフォルト）</td><td>7</td><td>LT(E,7,1)</td></tr>
+<tr><td>1</td><td>立昌(E,7,1)</td><td>8</td><td>LT(O,7,1)</td></tr>
+<tr><td>2</td><td>立昌(O,7,1)</td><td>9</td><td>LT(N,8,1)</td></tr>
+<tr><td>3</td><td>立昌(N,8,1)</td><td>10</td><td>UWE(E,7,1)</td></tr>
+<tr><td>4</td><td>EX(E,7,1)</td><td>11</td><td>UWE(O,7,1)</td></tr>
+<tr><td>5</td><td>EX(O,7,1)</td><td>12</td><td>UWE(N,8,1)</td></tr>
+<tr><td>6</td><td>EX(N,8,1)</td><td></td><td></td></tr>
+</table></div></div>
+<div class="sec"><div class="sh">F7 — 起動ループ</div><p class="t">0：オフ（デフォルト）&nbsp; 1：オン</p></div>
+<div class="sec"><div class="sh">F8 — ゼロメモリ</div><p class="t">0：オフ（デフォルト）&nbsp; 1：オン</p></div>
+<div class="sec"><div class="sh">F9 — ゼロ範囲</div><p class="t">0：全計量（デフォルト）&nbsp; 1:1% / 2:2% / 3:3% / 4:4% / 5:5%</p></div>
+<div class="sec"><div class="sh">F10 — スリープ</div><p class="t">0：オフ（デフォルト）&nbsp; 1:30秒 &nbsp; 2:1分 &nbsp; 3:2分 &nbsp; 4:5分 &nbsp; 5:10分 &nbsp; 6:20分</p></div>
+<div class="sec"><div class="sh">F11 — 電池表示</div><p class="t">0：オン（デフォルト）&nbsp; 1：オフ（検出あり）&nbsp; 2：オフ（検出なし）</p></div>
+<div class="sec"><div class="sh">F12 — 表示速度</div><p class="t">0：最速（デフォルト）&nbsp; 1〜9：大きいほど遅い</p></div>
+<div class="sec"><div class="sh">F13 — 風袋機能設定</div>
+<div class="tbl-wrap"><table>
+<tr><th>値</th><th>動作</th></tr>
+<tr><td>0（デフォルト）</td><td>ゼロ時に風袋または帰零で風袋キャンセル；風袋長押しでキャンセル</td></tr>
+<tr><td>1</td><td>ゼロで元の風袋値に戻る；風袋長押しでキャンセル</td></tr>
+</table></div></div>
+<div class="sec"><div class="sh">F14 — 不安定時の動作</div><p class="t">0：動作あり（デフォルト）&nbsp; 1：動作なし</p></div>
+<div class="sec"><div class="sh">F15 — RS232 出力方式</div><p class="t">0：連続（デフォルト）&nbsp; 1：キー押下で送信</p></div>`},
+  {tab:'7. RS-232 フォーマット', title:'RS-232 データ送信フォーマット', body:`
+<div class="sec"><div class="sh">通信仕様</div>
+<div class="tbl-wrap"><table>
+<tr><th>項目</th><th>仕様</th></tr>
+<tr><td>モード</td><td>EIA RS-232C-12V</td></tr>
+<tr><td>ボーレート</td><td>1200 / 2400 / 4800 / 9600 BPS</td></tr>
+<tr><td>データ</td><td>7 / 8 ビット</td></tr>
+<tr><td>パリティ</td><td>None / Even / Odd</td></tr>
+<tr><td>ストップ</td><td>1</td></tr>
+<tr><td>コード</td><td>ASCII</td></tr>
+</table></div></div>
+<div class="sec"><div class="sh">データフレーム形式</div>
+<div class="frame">
+<div class="fcc h1">S<br>T</div><div class="fcc h1">,</div>
+<div class="fcc h2">N<br>T</div><div class="fcc h2">,</div>
+<div class="fcc">±</div><div class="fcc">1</div><div class="fcc">2</div><div class="fcc">3</div>
+<div class="fcc">.</div><div class="fcc">4</div><div class="fcc">5</div><div class="fcc">6</div>
+<div class="fcc">K</div><div class="fcc">g</div>
+<div class="fcc en">CR</div><div class="fcc en">LF</div>
+</div>
+<div class="tbl-wrap"><table>
+<tr><th>フィールド</th><th>説明</th></tr>
+<tr><td>Header 1：<strong>ST</strong></td><td>安定</td></tr>
+<tr><td>Header 1：<strong>US</strong></td><td>不安定</td></tr>
+<tr><td>Header 2：<strong>NT</strong></td><td>正味重量</td></tr>
+</table></div></div>
+<div class="sec"><div class="sh">送信方式</div><p class="t">連続送信 ／ キー送信</p></div>`}
+ ]
+}
+
+};
+
+let lang='zh', page=0;
+function render(){
+  const d=D[lang];
+  document.getElementById('Ht').textContent=d.title;
+  document.getElementById('Hs').textContent=d.sub;
+  document.getElementById('nav').innerHTML=d.pages.map((p,i)=>
+    `<button class="tabtag ${i===page?'on':''}" onclick="go(${i})"><span class="tn">${String(i+1).padStart(2,'0')}</span>${p.tab}</button>`
+  ).join('');
+  document.getElementById('wrap').innerHTML=d.pages.map((p,i)=>
+    `<div class="pg ${i===page?'on':''}" id="pg${i}"><div class="pg-title">${p.title} <small>${lang.toUpperCase()} · PAGE ${i+1}</small></div>${p.body}</div>`
+  ).join('');
+}
+function go(i){
+  page=i; render(); window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(()=>{ const b=document.querySelectorAll('.tabtag')[i]; if(b) b.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'}); },50);
+}
+function setLang(l,btn){
+  lang=l; page=0;
+  document.querySelectorAll('.lbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  render();
+}
+render();
+</script>
+</body>
+</html>
